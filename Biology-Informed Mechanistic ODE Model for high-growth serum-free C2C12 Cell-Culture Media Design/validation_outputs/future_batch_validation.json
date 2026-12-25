@@ -1,0 +1,1546 @@
+{
+ "meta": {
+  "analysis": "future_batch_formulation_validation",
+  "seed": 20260824,
+  "runtime_versions": {
+   "python": "3.13.1",
+   "numpy": "2.2.2",
+   "pandas": "2.2.3",
+   "scipy": "1.15.1",
+   "scikit_learn": "1.6.1"
+  },
+  "source_sha256": {
+   "build_formula_champion.py": "fb7dd26d4fe03294bc0b8eaadad3449de340676ef412515afda16d536d738c5a",
+   "validate_future_batches.py": "fb87db5d8acf50d1150335b1a64769b880ceba882eb3d0847873485f049bb41b",
+   "core/data_mouse.py": "5ae828cdc2321b8d4445e8e024d34c458b03bcaea4e45af330aae0f369750f3e",
+   "core/formula_data.py": "ff6bf000242cd753efc2eeb412e9fc7b310fcf388d023e0cde342cf3d5e4b33b",
+   "core/media_db.py": "e90173407751e9e2542b13f1a81e1c75135f779fdfc04b37b8f9afc8593ceb90",
+   "core/ode_model.py": "e7ba56639a180f5ba0fa5310d62cd4d83297ffa638f73bafe97c804e245093dd",
+   "core/fitting.py": "157996374a552ba1fc0ec3cb6d37bbef89cf9835e31ef0347b7032d711553893",
+   "GradStuff_Cosenza-main/DBO_Data/BO_data.txt": "643a9977db5e80d99c0b61d90641d5456b9532d9d5b628f14be21ee738c2c43c",
+   "GradStuff_Cosenza-main/DBO_Data/BO_outputs.txt": "d958af87dd36791a0f46f41dc1a4071dec703eea2124de34b173f6fa2458d86a",
+   "GradStuff_Cosenza-main/MOBO_Data/X.txt": "386e71f05a6a474488527f265b635d1a021663ae3a57c2471e9bfb4626fb738d",
+   "GradStuff_Cosenza-main/MOBO_Data/Y.txt": "0679820822a2d7963c56cbd6287831d0d7fbb55630a5f29f827330b383f2485d"
+  },
+  "claim_boundary": "Retrospective temporal validation of new combinations inside the source campaigns; not prospective wet-lab validation of generated candidates.",
+  "completed": true,
+  "execution": "one fresh child process per scenario",
+  "hash_restamp": [
+   {
+    "when": "2026-12-25T18:00:06+00:00",
+    "tool": "restamp_source_hashes.py",
+    "files": [
+     "core/media_db.py"
+    ],
+    "previous_sha256": {
+     "core/media_db.py": "93e4242f13169c91226796d0e03d42ed7c1dae20aa442dbe4a413847944c93d9"
+    },
+    "evidence": "pytest test_current_truth.py test_mouse_ode_fit.py test_recommender_evaluation.py all passed, including the bit-exact loss reproduction in test_mouse_ode_fit.py",
+    "reason": {
+     "core/media_db.py": "2026-12-25 handover: Thai comments and docstrings were reworded to drop first-person pronouns before the project was handed to the next person. Only comment text and Thai prose inside documentation strings changed; no statement, expression, constant used in a computation, or control flow was touched, and the diff is 5 lines in that file, every one of them prose. No stored artefact embeds any of the reworded sentences. test_mouse_ode_fit.py reproduces the stored loss to full double precision through the current pipeline, so every number is unchanged."
+    },
+    "warning": "The numerical results in this file were NOT recomputed. Only the recorded source hash was updated, after the regression suite proved the source behaves identically."
+   }
+  ]
+ },
+ "chronology_audit": {
+  "DBO": {
+   "raw_axis_columns": [
+    "T",
+    "I",
+    "SS",
+    "AA",
+    "Glu",
+    "Gluta",
+    "Albu",
+    "FBS",
+    "H",
+    "D",
+    "P",
+    "Esd",
+    "Ethan",
+    "Glutath"
+   ],
+   "n_batches": 9,
+   "n_formulations": 84,
+   "batches": [
+    {
+     "batch": 0,
+     "source_rows_start": 0,
+     "source_rows_stop_exclusive": 26,
+     "rows": 26,
+     "unique_formulations": 13,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 10,
+      "3": 10
+     }
+    },
+    {
+     "batch": 1,
+     "source_rows_start": 26,
+     "source_rows_stop_exclusive": 52,
+     "rows": 26,
+     "unique_formulations": 10,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 10,
+      "3": 10
+     }
+    },
+    {
+     "batch": 2,
+     "source_rows_start": 52,
+     "source_rows_stop_exclusive": 78,
+     "rows": 26,
+     "unique_formulations": 10,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 10,
+      "3": 10
+     }
+    },
+    {
+     "batch": 3,
+     "source_rows_start": 78,
+     "source_rows_stop_exclusive": 104,
+     "rows": 26,
+     "unique_formulations": 10,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 10,
+      "3": 10
+     }
+    },
+    {
+     "batch": 4,
+     "source_rows_start": 104,
+     "source_rows_stop_exclusive": 130,
+     "rows": 26,
+     "unique_formulations": 10,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 10,
+      "3": 10
+     }
+    },
+    {
+     "batch": 5,
+     "source_rows_start": 130,
+     "source_rows_stop_exclusive": 156,
+     "rows": 26,
+     "unique_formulations": 10,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 10,
+      "3": 10
+     }
+    },
+    {
+     "batch": 6,
+     "source_rows_start": 156,
+     "source_rows_stop_exclusive": 182,
+     "rows": 26,
+     "unique_formulations": 10,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 10,
+      "3": 10
+     }
+    },
+    {
+     "batch": 7,
+     "source_rows_start": 182,
+     "source_rows_stop_exclusive": 208,
+     "rows": 26,
+     "unique_formulations": 10,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 10,
+      "3": 10
+     }
+    },
+    {
+     "batch": 8,
+     "source_rows_start": 208,
+     "source_rows_stop_exclusive": 209,
+     "rows": 1,
+     "unique_formulations": 1,
+     "information_source_counts": {
+      "0": 1
+     }
+    }
+   ]
+  },
+  "MOBO": {
+   "raw_axis_columns": [
+    "NEAA",
+    "EAA",
+    "V",
+    "Salt",
+    "Metals",
+    "DNA",
+    "Fat",
+    "SS",
+    "AA",
+    "Gluc",
+    "Glut",
+    "Pyruvate",
+    "NaCl",
+    "I",
+    "T",
+    "FGF2",
+    "TGFb1",
+    "EGF",
+    "P",
+    "Estra",
+    "IL6",
+    "LIF",
+    "TGFb3",
+    "HGF",
+    "PDGF",
+    "PEDF"
+   ],
+   "n_batches": 12,
+   "n_formulations": 183,
+   "batches": [
+    {
+     "batch": 0,
+     "source_rows_start": 0,
+     "source_rows_stop_exclusive": 34,
+     "rows": 34,
+     "unique_formulations": 14,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 14,
+      "3": 14
+     }
+    },
+    {
+     "batch": 1,
+     "source_rows_start": 34,
+     "source_rows_stop_exclusive": 72,
+     "rows": 38,
+     "unique_formulations": 16,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 16,
+      "3": 16
+     }
+    },
+    {
+     "batch": 2,
+     "source_rows_start": 72,
+     "source_rows_stop_exclusive": 108,
+     "rows": 36,
+     "unique_formulations": 15,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 15,
+      "3": 15
+     }
+    },
+    {
+     "batch": 3,
+     "source_rows_start": 108,
+     "source_rows_stop_exclusive": 144,
+     "rows": 36,
+     "unique_formulations": 15,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 15,
+      "3": 15
+     }
+    },
+    {
+     "batch": 4,
+     "source_rows_start": 144,
+     "source_rows_stop_exclusive": 180,
+     "rows": 36,
+     "unique_formulations": 15,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 15,
+      "3": 15
+     }
+    },
+    {
+     "batch": 5,
+     "source_rows_start": 180,
+     "source_rows_stop_exclusive": 216,
+     "rows": 36,
+     "unique_formulations": 15,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 15,
+      "3": 15
+     }
+    },
+    {
+     "batch": 6,
+     "source_rows_start": 216,
+     "source_rows_stop_exclusive": 252,
+     "rows": 36,
+     "unique_formulations": 15,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 15,
+      "3": 15
+     }
+    },
+    {
+     "batch": 7,
+     "source_rows_start": 252,
+     "source_rows_stop_exclusive": 288,
+     "rows": 36,
+     "unique_formulations": 15,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 15,
+      "3": 15
+     }
+    },
+    {
+     "batch": 8,
+     "source_rows_start": 288,
+     "source_rows_stop_exclusive": 324,
+     "rows": 36,
+     "unique_formulations": 15,
+     "information_source_counts": {
+      "0": 3,
+      "1": 3,
+      "2": 15,
+      "3": 15
+     }
+    },
+    {
+     "batch": 9,
+     "source_rows_start": 324,
+     "source_rows_stop_exclusive": 364,
+     "rows": 40,
+     "unique_formulations": 16,
+     "information_source_counts": {
+      "0": 4,
+      "1": 4,
+      "2": 16,
+      "3": 16
+     }
+    },
+    {
+     "batch": 10,
+     "source_rows_start": 364,
+     "source_rows_stop_exclusive": 404,
+     "rows": 40,
+     "unique_formulations": 16,
+     "information_source_counts": {
+      "0": 4,
+      "1": 4,
+      "2": 16,
+      "3": 16
+     }
+    },
+    {
+     "batch": 11,
+     "source_rows_start": 404,
+     "source_rows_stop_exclusive": 442,
+     "rows": 38,
+     "unique_formulations": 16,
+     "information_source_counts": {
+      "0": 4,
+      "1": 4,
+      "2": 15,
+      "3": 15
+     }
+    }
+   ]
+  }
+ },
+ "scenarios": {
+  "DBO_future_batches": {
+   "name": "DBO_future_batches",
+   "dataset": "DBO",
+   "definition": "At each source-data batch, fit/tune/select on earlier formulations only; score every formulation in the next recorded batch, each one summarised by the equal-weighted mean of its four assays.",
+   "includes_earlier_dbo_campaign": false,
+   "first_test_batch": 2,
+   "n_test_batches": 7,
+   "n_scored_future_formulations": 54,
+   "pooled_metrics": {
+    "n": 54,
+    "RMSE": 0.9468857636283288,
+    "MAE": 0.44732448595379953,
+    "R2": 0.3025829143690333,
+    "rho": 0.4842004955212502
+   },
+   "pairwise_ranking_accuracy_within_batch": 0.6228070175438597,
+   "pairwise_comparisons": 228,
+   "top1_exact_rate": 0.16666666666666666,
+   "top1_at_or_above_median_rate": 0.5,
+   "mean_top1_observed_percentile": 0.4444444444444445,
+   "mean_regret_from_batch_best": 0.6371761275985951,
+   "mean_top1_gain_over_batch_mean": 0.04750146725393822,
+   "random_choice_test": {
+    "draws": 10000,
+    "observed_mean_chosen_growth": 1.4277105287066787,
+    "null_mean": 1.3790989264727904,
+    "p_greater_or_equal": 0.4423557644235576
+   },
+   "axis_extension": {
+    "definition": "future formula exceeds the previous observed min/max on at least one raw campaign axis",
+    "n": 2,
+    "metrics": {
+     "n": 2,
+     "RMSE": 0.35331986497453843,
+     "MAE": 0.2787347981122766,
+     "R2": 0.9196579631014151,
+     "rho": null
+    }
+   },
+   "joint_composition_novelty": {
+    "definition": "future formula's nearest historical distance in raw campaign coordinates exceeds the history-only p90 nearest-neighbour radius; this denotes a novel multivariate combination, not out-of-range extrapolation",
+    "n": 1,
+    "fraction": 0.018518518518518517,
+    "metrics": {
+     "n": 1,
+     "RMSE": 0.061613082692251187,
+     "MAE": 0.061613082692251187,
+     "R2": null,
+     "rho": null
+    },
+    "selected_top_count": 0,
+    "usable_decision_batches": 6
+   },
+   "batches": [
+    {
+     "batch": 2,
+     "n_historical_formulations": 23,
+     "n_historical_target_campaign_formulations": 23,
+     "n_future_formulations_all_assays": 10,
+     "n_future_scored_formulations": 3,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 1,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 6.465074947174911,
+      "GradientBoosting": 8.019937673205696,
+      "RandomForest": 7.043916085763865,
+      "ExtraTrees": 5.339255309623259
+     },
+     "metrics": {
+      "n": 3,
+      "RMSE": 3.8036335461662945,
+      "MAE": 3.7235041973378116,
+      "R2": -24.769216393844406,
+      "rho": -0.5
+     },
+     "predicted_top_form_id": "DBO|0.622397304|0.213920385|0.223942459|0.282675564|0.832501233|0.440186441|0.0|0.798103929|0.233482093|0.234394297|0.914427996|0.402090132|0.824115217|0.065636881",
+     "predicted_top_observed_rank": 3,
+     "predicted_top_observed_percentile": 0.0,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": false,
+     "predicted_top_gain_over_batch_mean": -0.9684179820388552,
+     "regret_from_observed_best": 1.8251467016952523,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 3,
+     "n_historical_formulations": 33,
+     "n_historical_target_campaign_formulations": 33,
+     "n_future_formulations_all_assays": 10,
+     "n_future_scored_formulations": 10,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.33760583072383427,
+      "GradientBoosting": 0.28901857986223556,
+      "RandomForest": 0.22090276650196192,
+      "ExtraTrees": 0.21077523547068633
+     },
+     "metrics": {
+      "n": 10,
+      "RMSE": 0.2300898661699122,
+      "MAE": 0.14762109731518877,
+      "R2": 0.9344979760329729,
+      "rho": 0.6969696969696969
+     },
+     "predicted_top_form_id": "DBO|0.706949949|0.882196367|0.418109119|0.0|0.866477251|1.0|0.0|0.444619119|0.166545719|0.0|0.835824132|0.878203213|0.486300766|0.913057685",
+     "predicted_top_observed_rank": 1,
+     "predicted_top_observed_percentile": 1.0,
+     "predicted_top_is_observed_top": true,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 1.0043058383571306,
+     "regret_from_observed_best": 0.0,
+     "axis_extended_test_formulations": 1,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 4,
+     "n_historical_formulations": 43,
+     "n_historical_target_campaign_formulations": 43,
+     "n_future_formulations_all_assays": 10,
+     "n_future_scored_formulations": 10,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.19636354196063988,
+      "GradientBoosting": 0.1781123574793164,
+      "RandomForest": 0.15306955654549423,
+      "ExtraTrees": 0.14904070913799158
+     },
+     "metrics": {
+      "n": 10,
+      "RMSE": 0.36754636623694364,
+      "MAE": 0.3218958881541577,
+      "R2": -2.247310832597961,
+      "rho": -0.16363636363636364
+     },
+     "predicted_top_form_id": "DBO|1.0|0.633405745|0.0|0.0|1.0|1.0|0.0|0.556485236|0.675690174|0.0|1.0|1.0|0.531806707|0.441965312",
+     "predicted_top_observed_rank": 10,
+     "predicted_top_observed_percentile": 0.0,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": false,
+     "predicted_top_gain_over_batch_mean": -0.32486394596842816,
+     "regret_from_observed_best": 0.6789447259382375,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 5,
+     "n_historical_formulations": 53,
+     "n_historical_target_campaign_formulations": 53,
+     "n_future_formulations_all_assays": 10,
+     "n_future_scored_formulations": 10,
+     "selected_model": "RandomForest",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.1951905328928981,
+      "GradientBoosting": 0.15471278803727626,
+      "RandomForest": 0.1387283366485873,
+      "ExtraTrees": 0.14236656298437797
+     },
+     "metrics": {
+      "n": 10,
+      "RMSE": 0.33225464729597964,
+      "MAE": 0.26801405699856823,
+      "R2": -0.013510243974610647,
+      "rho": 0.13939393939393938
+     },
+     "predicted_top_form_id": "DBO|0.800651312|0.6270805|0.704553902|0.127445653|0.587237239|1.0|0.0|0.544448495|0.279944032|0.0|1.0|1.0|0.636003196|0.684646785",
+     "predicted_top_observed_rank": 3,
+     "predicted_top_observed_percentile": 0.7777777777777778,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.1954758149713154,
+     "regret_from_observed_best": 0.5931937288212743,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 6,
+     "n_historical_formulations": 63,
+     "n_historical_target_campaign_formulations": 63,
+     "n_future_formulations_all_assays": 10,
+     "n_future_scored_formulations": 10,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.15823610071763874,
+      "GradientBoosting": 0.16506173102739682,
+      "RandomForest": 0.12583058806401873,
+      "ExtraTrees": 0.11736254111435536
+     },
+     "metrics": {
+      "n": 10,
+      "RMSE": 0.35827943532629103,
+      "MAE": 0.33078129480252727,
+      "R2": -15.830713867693134,
+      "rho": 0.33333333333333326
+     },
+     "predicted_top_form_id": "DBO|0.563617051|0.551243186|0.512811661|0.425538361|0.941351056|1.0|0.0|0.539321542|0.107237861|0.0|1.0|1.0|0.430849463|0.470641464",
+     "predicted_top_observed_rank": 8,
+     "predicted_top_observed_percentile": 0.2222222222222222,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": false,
+     "predicted_top_gain_over_batch_mean": -0.03775698793220461,
+     "regret_from_observed_best": 0.2603993276436556,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 7,
+     "n_historical_formulations": 73,
+     "n_historical_target_campaign_formulations": 73,
+     "n_future_formulations_all_assays": 10,
+     "n_future_scored_formulations": 10,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.16017254048321491,
+      "GradientBoosting": 0.14064758145529224,
+      "RandomForest": 0.13067666806206574,
+      "ExtraTrees": 0.12364790974077762
+     },
+     "metrics": {
+      "n": 10,
+      "RMSE": 0.22558226801789188,
+      "MAE": 0.18157225329861348,
+      "R2": 0.9279548066250826,
+      "rho": 0.6606060606060605
+     },
+     "predicted_top_form_id": "DBO|0.984306514|0.730359495|0.61873126|0.016826667|0.970235825|0.833122611|0.0|0.53962791|0.208816737|0.0|1.0|1.0|0.598724961|0.491444767",
+     "predicted_top_observed_rank": 4,
+     "predicted_top_observed_percentile": 0.6666666666666667,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.4162660661346713,
+     "regret_from_observed_best": 0.4653722814931506,
+     "axis_extended_test_formulations": 1,
+     "joint_novel_test_formulations": 1,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 8,
+     "n_historical_formulations": 83,
+     "n_historical_target_campaign_formulations": 83,
+     "n_future_formulations_all_assays": 1,
+     "n_future_scored_formulations": 1,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.19132669670852545,
+      "GradientBoosting": 0.14355382761873178,
+      "RandomForest": 0.13181758874397806,
+      "ExtraTrees": 0.12296162353487099
+     },
+     "metrics": {
+      "n": 1,
+      "RMSE": 0.4861637438011872,
+      "MAE": 0.4861637438011872,
+      "R2": null,
+      "rho": null
+     },
+     "predicted_top_form_id": "DBO|0.8193|0.7802|0.4466|0.0987|0.5899|0.9366|0.0|0.5372|0.2296|0.0|1.0|0.9851|0.5568|0.7298",
+     "predicted_top_observed_rank": 1,
+     "predicted_top_observed_percentile": 1.0,
+     "predicted_top_is_observed_top": true,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.0,
+     "regret_from_observed_best": 0.0,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    }
+   ]
+  },
+  "MOBO_future_batches_campaign_only": {
+   "name": "MOBO_future_batches_campaign_only",
+   "dataset": "MOBO",
+   "definition": "At each source-data batch, fit/tune/select on earlier formulations only; score every formulation in the next recorded batch, each one summarised by the equal-weighted mean of its four assays.",
+   "includes_earlier_dbo_campaign": false,
+   "first_test_batch": 2,
+   "n_test_batches": 10,
+   "n_scored_future_formulations": 153,
+   "pooled_metrics": {
+    "n": 153,
+    "RMSE": 1.0293041030691976,
+    "MAE": 0.8251680656387307,
+    "R2": 0.020406360569237725,
+    "rho": 0.29712650610483426
+   },
+   "pairwise_ranking_accuracy_within_batch": 0.5853881278538813,
+   "pairwise_comparisons": 1095,
+   "top1_exact_rate": 0.2,
+   "top1_at_or_above_median_rate": 0.9,
+   "mean_top1_observed_percentile": 0.6933333333333334,
+   "mean_regret_from_batch_best": 0.9205013385803051,
+   "mean_top1_gain_over_batch_mean": 0.49184456540832117,
+   "random_choice_test": {
+    "draws": 10000,
+    "observed_mean_chosen_growth": 0.8145594432404053,
+    "null_mean": 0.32089699381106657,
+    "p_greater_or_equal": 0.0326967303269673
+   },
+   "axis_extension": {
+    "definition": "future formula exceeds the previous observed min/max on at least one raw campaign axis",
+    "n": 15,
+    "metrics": {
+     "n": 15,
+     "RMSE": 1.0809826722288636,
+     "MAE": 0.9645380765381829,
+     "R2": -0.16444956029492874,
+     "rho": 0.06785714285714285
+    }
+   },
+   "joint_composition_novelty": {
+    "definition": "future formula's nearest historical distance in raw campaign coordinates exceeds the history-only p90 nearest-neighbour radius; this denotes a novel multivariate combination, not out-of-range extrapolation",
+    "n": 8,
+    "fraction": 0.05228758169934641,
+    "metrics": {
+     "n": 8,
+     "RMSE": 1.0266769243580272,
+     "MAE": 0.8485591010952112,
+     "R2": -0.3051712864177416,
+     "rho": -0.3333333333333334
+    },
+    "selected_top_count": 0,
+    "usable_decision_batches": 10
+   },
+   "batches": [
+    {
+     "batch": 2,
+     "n_historical_formulations": 30,
+     "n_historical_target_campaign_formulations": 30,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "RandomForest",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 1,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 1.5671003389303655,
+      "GradientBoosting": 0.9040725071863127,
+      "RandomForest": 0.8772595858300122,
+      "ExtraTrees": 0.8857208060595804
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 1.1646893729956158,
+      "MAE": 1.0624600470177716,
+      "R2": -0.3833190712600698,
+      "rho": 0.3
+     },
+     "predicted_top_form_id": "MOBO|0.234782174|0.019225929|1.0|0.454639375|1.0|0.093485676|0.171366021|1.0|0.928254902|0.187476575|1.0|0.038720701|0.196069822|0.336590022|0.81871295|0.493114293|0.382897735|0.639238179|0.119484238|0.0|0.492063224|0.780022025|0.51213479|0.0|0.973208129|0.656311154",
+     "predicted_top_observed_rank": 1,
+     "predicted_top_observed_percentile": 1.0,
+     "predicted_top_is_observed_top": true,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 1.4291797314634063,
+     "regret_from_observed_best": 0.0,
+     "axis_extended_test_formulations": 8,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 3,
+     "n_historical_formulations": 45,
+     "n_historical_target_campaign_formulations": 45,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 1.2600262997968243,
+      "GradientBoosting": 0.8302735103847899,
+      "RandomForest": 0.8565232385591205,
+      "ExtraTrees": 0.8079638811619095
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 1.1255282004483953,
+      "MAE": 0.9616567203260096,
+      "R2": -0.9532923915812648,
+      "rho": 0.13214285714285715
+     },
+     "predicted_top_form_id": "MOBO|0.405811429|0.017584473|0.940568388|0.460331291|0.968153358|0.104262829|0.341496199|0.838071167|0.698291421|0.472016603|0.822098017|0.242549568|0.206503987|0.394368976|0.839160442|0.466448247|0.40273276|0.826728344|0.230864897|0.105603136|0.553753793|0.637653947|0.646454871|0.163894027|0.791992486|0.686784148",
+     "predicted_top_observed_rank": 6,
+     "predicted_top_observed_percentile": 0.6428571428571428,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.6383528979252041,
+     "regret_from_observed_best": 0.46876799631511945,
+     "axis_extended_test_formulations": 3,
+     "joint_novel_test_formulations": 3,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 4,
+     "n_historical_formulations": 60,
+     "n_historical_target_campaign_formulations": 60,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 1.131603831064197,
+      "GradientBoosting": 0.9362143101810422,
+      "RandomForest": 0.955604528613596,
+      "ExtraTrees": 0.8224228441584461
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 0.8898405829340932,
+      "MAE": 0.7059672998689255,
+      "R2": -0.3958771884659744,
+      "rho": 0.2642857142857143
+     },
+     "predicted_top_form_id": "MOBO|1.0|1.0|0.0|1.0|0.0|1.0|1.0|1.0|1.0|0.0|0.866471529|1.0|1.0|0.0|1.0|0.0|0.0|1.0|1.0|1.0|0.0|0.0|0.0|0.0|0.0|0.0",
+     "predicted_top_observed_rank": 4,
+     "predicted_top_observed_percentile": 0.7857142857142857,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.7040900456954088,
+     "regret_from_observed_best": 0.6332129536159679,
+     "axis_extended_test_formulations": 2,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 5,
+     "n_historical_formulations": 75,
+     "n_historical_target_campaign_formulations": 75,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 1,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 1.1669704890744683,
+      "GradientBoosting": 1.0019832069671384,
+      "RandomForest": 0.9114513281894435,
+      "ExtraTrees": 0.8073620828973663
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 0.893590058966277,
+      "MAE": 0.7632870633703619,
+      "R2": 0.011457259685538013,
+      "rho": 0.16428571428571426
+     },
+     "predicted_top_form_id": "MOBO|0.45213905|0.194362998|0.342676342|0.666724384|0.847162485|0.843233228|0.785725832|0.730099022|0.389714807|0.115785651|0.623848021|0.29646486|0.067031533|0.65449506|0.300546408|0.444428563|0.428710192|0.446032584|0.618141711|0.334779054|0.551781416|0.502035379|0.314782262|0.752625167|0.666163266|0.556636691",
+     "predicted_top_observed_rank": 10,
+     "predicted_top_observed_percentile": 0.3571428571428571,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": false,
+     "predicted_top_gain_over_batch_mean": -0.5052452055828446,
+     "regret_from_observed_best": 2.0184065536353586,
+     "axis_extended_test_formulations": 2,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 6,
+     "n_historical_formulations": 90,
+     "n_historical_target_campaign_formulations": 90,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 1.5902119668122723,
+      "GradientBoosting": 0.9722922588315758,
+      "RandomForest": 0.9594788011936574,
+      "ExtraTrees": 0.9100266861410763
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 1.4380160145882903,
+      "MAE": 1.2502292417335399,
+      "R2": -0.280237639108343,
+      "rho": 0.16428571428571426
+     },
+     "predicted_top_form_id": "MOBO|0.112400226|0.289574742|0.610369325|0.453588992|0.888917148|0.679358244|0.44596988|0.616031706|0.786741436|0.329619586|0.76759398|0.339857727|0.25658679|0.391468018|0.549420118|0.446208924|0.100000001|0.601793706|0.533676147|0.286814749|0.640584469|0.241854727|0.332913578|0.256891727|0.630167484|0.589122236",
+     "predicted_top_observed_rank": 6,
+     "predicted_top_observed_percentile": 0.6428571428571428,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.6727127975819305,
+     "regret_from_observed_best": 0.7255248026999412,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 2,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 7,
+     "n_historical_formulations": 105,
+     "n_historical_target_campaign_formulations": 105,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 1,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.9079403848166395,
+      "GradientBoosting": 0.8099700420570786,
+      "RandomForest": 0.8021036001585834,
+      "ExtraTrees": 0.739108020032954
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 1.3802897067473545,
+      "MAE": 1.1370127041041833,
+      "R2": -2.575521355933883,
+      "rho": 0.2964285714285714
+     },
+     "predicted_top_form_id": "MOBO|0.399124622|0.317854673|0.407466233|0.373911202|0.624926507|0.644245982|0.569361866|0.537938952|0.61996001|0.416666389|0.740455151|0.564782143|0.46417433|0.229773909|0.423407823|0.44652319|0.317391157|0.450034469|0.697250664|0.319772303|0.672563791|0.212088764|0.154208109|0.157144606|0.389380664|0.065896101",
+     "predicted_top_observed_rank": 7,
+     "predicted_top_observed_percentile": 0.5714285714285714,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": -0.2706745793573745,
+     "regret_from_observed_best": 2.102639301362057,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 1,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 8,
+     "n_historical_formulations": 120,
+     "n_historical_target_campaign_formulations": 120,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 1,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.9893728465987399,
+      "GradientBoosting": 0.9533303988790008,
+      "RandomForest": 0.9396421299266939,
+      "ExtraTrees": 0.809236736981456
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 0.7059624997053712,
+      "MAE": 0.5498943391370911,
+      "R2": 0.09491817770209776,
+      "rho": 0.039285714285714285
+     },
+     "predicted_top_form_id": "MOBO|0.31088993|0.280690998|0.448891848|0.351674348|0.678861082|0.593266666|0.44265154|0.573900342|0.730611861|0.259482324|0.733314931|0.469641507|0.397293597|0.215259552|0.387200594|0.443924904|0.166355565|0.374825329|0.770317733|0.377211034|0.628227472|0.316117942|0.276011854|0.044905663|0.369107425|0.09521281",
+     "predicted_top_observed_rank": 1,
+     "predicted_top_observed_percentile": 1.0,
+     "predicted_top_is_observed_top": true,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 1.583416189942317,
+     "regret_from_observed_best": 0.0,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 1,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 9,
+     "n_historical_formulations": 135,
+     "n_historical_target_campaign_formulations": 135,
+     "n_future_formulations_all_assays": 16,
+     "n_future_scored_formulations": 16,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 1.0134646912488297,
+      "GradientBoosting": 0.9049584138442716,
+      "RandomForest": 0.9117184009616582,
+      "ExtraTrees": 0.8573804107267314
+     },
+     "metrics": {
+      "n": 16,
+      "RMSE": 0.9569247867104131,
+      "MAE": 0.6450958159520764,
+      "R2": -0.8192211913771297,
+      "rho": 0.06764705882352941
+     },
+     "predicted_top_form_id": "MOBO|0.347976178|0.270237505|0.407339752|0.266909748|0.768450916|0.601279616|0.558811843|0.719353318|0.800494075|0.219155654|0.724768043|0.200549245|0.375906408|0.100000001|0.437697649|0.424709469|0.100000001|0.542301774|0.670422077|0.41636005|0.625653565|0.295336425|0.049440194|0.001336327|0.325998396|0.024493046",
+     "predicted_top_observed_rank": 8,
+     "predicted_top_observed_percentile": 0.5333333333333333,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.14900145878471371,
+     "regret_from_observed_best": 0.9603127601329577,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 10,
+     "n_historical_formulations": 151,
+     "n_historical_target_campaign_formulations": 151,
+     "n_future_formulations_all_assays": 16,
+     "n_future_scored_formulations": 16,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 1,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.8520796684367128,
+      "GradientBoosting": 0.8131235123650934,
+      "RandomForest": 0.8274323537554872,
+      "ExtraTrees": 0.7490024810356983
+     },
+     "metrics": {
+      "n": 16,
+      "RMSE": 0.7916169860707438,
+      "MAE": 0.6861620048466541,
+      "R2": 0.05741916990306628,
+      "rho": 0.5088235294117647
+     },
+     "predicted_top_form_id": "MOBO|0.225112423|0.261490494|0.291031659|0.164824307|0.707598627|0.41686216|0.543220282|0.659454226|0.749611378|0.472674161|0.666869104|0.30416292|0.260439992|0.100000001|0.457354009|0.438820481|0.100000001|0.446866304|0.591081381|0.292238116|0.628206372|0.164546892|0.42268908|0.029579321|0.385855824|0.029216688",
+     "predicted_top_observed_rank": 3,
+     "predicted_top_observed_percentile": 0.8666666666666667,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.6227223931662179,
+     "regret_from_observed_best": 0.9404038975664233,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 11,
+     "n_historical_formulations": 167,
+     "n_historical_target_campaign_formulations": 167,
+     "n_future_formulations_all_assays": 16,
+     "n_future_scored_formulations": 16,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.8859282588676752,
+      "GradientBoosting": 0.7895630925629981,
+      "RandomForest": 0.7629278569597345,
+      "ExtraTrees": 0.6909278586846698
+     },
+     "metrics": {
+      "n": 16,
+      "RMSE": 0.6682080378900261,
+      "MAE": 0.5308111047861166,
+      "R2": -0.11406650417909914,
+      "rho": 0.4264705882352941
+     },
+     "predicted_top_form_id": "MOBO|0.338437051|0.156761184|0.321099192|0.138952538|0.873760998|0.362484634|0.566030204|0.630686045|0.92192173|0.381124884|0.604861677|0.349992156|0.203023121|0.137318537|0.433175474|0.45970729|0.275778621|0.334169835|0.562673092|0.202973217|0.630150318|0.257206678|0.518143177|0.097746186|0.4500359|0.148153067",
+     "predicted_top_observed_rank": 8,
+     "predicted_top_observed_percentile": 0.5333333333333333,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": -0.1051100755357674,
+     "regret_from_observed_best": 1.3557451204752262,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 1,
+     "predicted_top_is_joint_novel": false
+    }
+   ]
+  },
+  "MOBO_future_batches_with_earlier_DBO": {
+   "name": "MOBO_future_batches_with_earlier_DBO",
+   "dataset": "MOBO",
+   "definition": "At each source-data batch, fit/tune/select on earlier formulations only; score every formulation in the next recorded batch, each one summarised by the equal-weighted mean of its four assays.",
+   "includes_earlier_dbo_campaign": true,
+   "first_test_batch": 2,
+   "n_test_batches": 10,
+   "n_scored_future_formulations": 153,
+   "pooled_metrics": {
+    "n": 153,
+    "RMSE": 1.0310931348779613,
+    "MAE": 0.8277605264765557,
+    "R2": 0.01699814096706931,
+    "rho": 0.29355809309369674
+   },
+   "pairwise_ranking_accuracy_within_batch": 0.6045662100456621,
+   "pairwise_comparisons": 1095,
+   "top1_exact_rate": 0.1,
+   "top1_at_or_above_median_rate": 0.8,
+   "mean_top1_observed_percentile": 0.6404761904761904,
+   "mean_regret_from_batch_best": 0.9958923893110245,
+   "mean_top1_gain_over_batch_mean": 0.4164535146776018,
+   "random_choice_test": {
+    "draws": 10000,
+    "observed_mean_chosen_growth": 0.7391683925096857,
+    "null_mean": 0.32089699381106657,
+    "p_greater_or_equal": 0.05879412058794121
+   },
+   "axis_extension": {
+    "definition": "future formula exceeds the previous observed min/max on at least one raw campaign axis",
+    "n": 15,
+    "metrics": {
+     "n": 15,
+     "RMSE": 1.1102311332449057,
+     "MAE": 0.9341997390230888,
+     "R2": -0.22831574774667018,
+     "rho": 0.1964285714285714
+    }
+   },
+   "joint_composition_novelty": {
+    "definition": "future formula's nearest historical distance in raw campaign coordinates exceeds the history-only p90 nearest-neighbour radius; this denotes a novel multivariate combination, not out-of-range extrapolation",
+    "n": 8,
+    "fraction": 0.05228758169934641,
+    "metrics": {
+     "n": 8,
+     "RMSE": 1.2780727538338572,
+     "MAE": 1.0479960019697434,
+     "R2": -1.022604933168135,
+     "rho": -0.4761904761904762
+    },
+    "selected_top_count": 0,
+    "usable_decision_batches": 10
+   },
+   "batches": [
+    {
+     "batch": 2,
+     "n_historical_formulations": 114,
+     "n_historical_target_campaign_formulations": 30,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.37951484657208284,
+      "GradientBoosting": 0.28093494944949216,
+      "RandomForest": 0.3087866158265773,
+      "ExtraTrees": 0.27081054529121434
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 1.036943784732686,
+      "MAE": 0.9347607337212518,
+      "R2": -0.0965099184930791,
+      "rho": 0.5535714285714285
+     },
+     "predicted_top_form_id": "MOBO|0.496100068|0.132193178|0.798886597|0.442819864|0.871396363|0.426696658|0.302983642|0.843337595|0.658367038|0.415829927|0.645395458|0.305669129|0.137110487|0.299563855|0.536650717|0.443039477|0.121567652|0.544421732|0.350708187|0.157510489|0.529968798|0.509999216|0.516513169|0.162508056|0.659053087|0.598228633",
+     "predicted_top_observed_rank": 3,
+     "predicted_top_observed_percentile": 0.8571428571428572,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.9892722419673274,
+     "regret_from_observed_best": 0.43990748949607883,
+     "axis_extended_test_formulations": 8,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 3,
+     "n_historical_formulations": 129,
+     "n_historical_target_campaign_formulations": 45,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.523894339730835,
+      "GradientBoosting": 0.47438598848197455,
+      "RandomForest": 0.46298346891735903,
+      "ExtraTrees": 0.4081118041736442
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 1.2862454291224452,
+      "MAE": 1.0736264497075763,
+      "R2": -1.5509514056146254,
+      "rho": 0.014285714285714282
+     },
+     "predicted_top_form_id": "MOBO|0.405811429|0.017584473|0.940568388|0.460331291|0.968153358|0.104262829|0.341496199|0.838071167|0.698291421|0.472016603|0.822098017|0.242549568|0.206503987|0.394368976|0.839160442|0.466448247|0.40273276|0.826728344|0.230864897|0.105603136|0.553753793|0.637653947|0.646454871|0.163894027|0.791992486|0.686784148",
+     "predicted_top_observed_rank": 6,
+     "predicted_top_observed_percentile": 0.6428571428571428,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.6383528979252041,
+     "regret_from_observed_best": 0.46876799631511945,
+     "axis_extended_test_formulations": 3,
+     "joint_novel_test_formulations": 3,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 4,
+     "n_historical_formulations": 144,
+     "n_historical_target_campaign_formulations": 60,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.37911112763555055,
+      "GradientBoosting": 0.3502327549857545,
+      "RandomForest": 0.35638146915742247,
+      "ExtraTrees": 0.30190939188295923
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 0.8887452573538147,
+      "MAE": 0.7228250930428068,
+      "R2": -0.39244286771961634,
+      "rho": 0.2642857142857143
+     },
+     "predicted_top_form_id": "MOBO|1.0|1.0|0.0|1.0|0.0|1.0|1.0|1.0|1.0|0.0|0.866471529|1.0|1.0|0.0|1.0|0.0|0.0|1.0|1.0|1.0|0.0|0.0|0.0|0.0|0.0|0.0",
+     "predicted_top_observed_rank": 4,
+     "predicted_top_observed_percentile": 0.7857142857142857,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.7040900456954088,
+     "regret_from_observed_best": 0.6332129536159679,
+     "axis_extended_test_formulations": 2,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 5,
+     "n_historical_formulations": 159,
+     "n_historical_target_campaign_formulations": 75,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.48850560702367424,
+      "GradientBoosting": 0.45490743765622915,
+      "RandomForest": 0.4257180391799509,
+      "ExtraTrees": 0.39014975559404674
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 0.895766682222663,
+      "MAE": 0.7682985250880346,
+      "R2": 0.006635572930713152,
+      "rho": 0.13928571428571426
+     },
+     "predicted_top_form_id": "MOBO|0.45213905|0.194362998|0.342676342|0.666724384|0.847162485|0.843233228|0.785725832|0.730099022|0.389714807|0.115785651|0.623848021|0.29646486|0.067031533|0.65449506|0.300546408|0.444428563|0.428710192|0.446032584|0.618141711|0.334779054|0.551781416|0.502035379|0.314782262|0.752625167|0.666163266|0.556636691",
+     "predicted_top_observed_rank": 10,
+     "predicted_top_observed_percentile": 0.3571428571428571,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": false,
+     "predicted_top_gain_over_batch_mean": -0.5052452055828446,
+     "regret_from_observed_best": 2.0184065536353586,
+     "axis_extended_test_formulations": 2,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 6,
+     "n_historical_formulations": 174,
+     "n_historical_target_campaign_formulations": 90,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "RandomForest",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.43675735995199455,
+      "GradientBoosting": 0.4040765337520415,
+      "RandomForest": 0.37090508062480626,
+      "ExtraTrees": 0.3719596940304883
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 1.4648347001884248,
+      "MAE": 1.3523673294635443,
+      "R2": -0.3284352306633578,
+      "rho": 0.3607142857142856
+     },
+     "predicted_top_form_id": "MOBO|0.400202423|0.324644446|0.50652045|0.474469811|0.785612583|0.543290496|0.642157912|0.630080462|0.7914657|0.402581334|0.646123767|0.413124382|0.396212578|0.391009033|0.599374533|0.446121722|0.100000001|0.578588903|0.441772133|0.408965617|0.627112865|0.330607504|0.183045238|0.202890947|0.626660943|0.270146191",
+     "predicted_top_observed_rank": 3,
+     "predicted_top_observed_percentile": 0.8571428571428572,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 1.2344071416937363,
+     "regret_from_observed_best": 0.16383045858813539,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 2,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 7,
+     "n_historical_formulations": 189,
+     "n_historical_target_campaign_formulations": 105,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.5464013630409655,
+      "GradientBoosting": 0.5268738579954321,
+      "RandomForest": 0.5034304631573726,
+      "ExtraTrees": 0.47495942596962953
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 1.3719798755767862,
+      "MAE": 1.1280438082052355,
+      "R2": -2.5325991485588455,
+      "rho": 0.3071428571428571
+     },
+     "predicted_top_form_id": "MOBO|0.399124622|0.317854673|0.407466233|0.373911202|0.624926507|0.644245982|0.569361866|0.537938952|0.61996001|0.416666389|0.740455151|0.564782143|0.46417433|0.229773909|0.423407823|0.44652319|0.317391157|0.450034469|0.697250664|0.319772303|0.672563791|0.212088764|0.154208109|0.157144606|0.389380664|0.065896101",
+     "predicted_top_observed_rank": 7,
+     "predicted_top_observed_percentile": 0.5714285714285714,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": -0.2706745793573745,
+     "regret_from_observed_best": 2.102639301362057,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 1,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 8,
+     "n_historical_formulations": 204,
+     "n_historical_target_campaign_formulations": 120,
+     "n_future_formulations_all_assays": 15,
+     "n_future_scored_formulations": 15,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.5790384827744912,
+      "GradientBoosting": 0.5434561832727108,
+      "RandomForest": 0.5331711624978354,
+      "ExtraTrees": 0.5217529065903163
+     },
+     "metrics": {
+      "n": 15,
+      "RMSE": 0.6567300065425437,
+      "MAE": 0.5027663171839446,
+      "R2": 0.2167537969706128,
+      "rho": 0.2678571428571428
+     },
+     "predicted_top_form_id": "MOBO|0.31088993|0.280690998|0.448891848|0.351674348|0.678861082|0.593266666|0.44265154|0.573900342|0.730611861|0.259482324|0.733314931|0.469641507|0.397293597|0.215259552|0.387200594|0.443924904|0.166355565|0.374825329|0.770317733|0.377211034|0.628227472|0.316117942|0.276011854|0.044905663|0.369107425|0.09521281",
+     "predicted_top_observed_rank": 1,
+     "predicted_top_observed_percentile": 1.0,
+     "predicted_top_is_observed_top": true,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 1.583416189942317,
+     "regret_from_observed_best": 0.0,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 1,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 9,
+     "n_historical_formulations": 219,
+     "n_historical_target_campaign_formulations": 135,
+     "n_future_formulations_all_assays": 16,
+     "n_future_scored_formulations": 16,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.5563730226284176,
+      "GradientBoosting": 0.5286207538650552,
+      "RandomForest": 0.5034560708057784,
+      "ExtraTrees": 0.49479736095823196
+     },
+     "metrics": {
+      "n": 16,
+      "RMSE": 0.9467782301005102,
+      "MAE": 0.6385786591949791,
+      "R2": -0.7808462452219043,
+      "rho": 0.09117647058823529
+     },
+     "predicted_top_form_id": "MOBO|0.347976178|0.270237505|0.407339752|0.266909748|0.768450916|0.601279616|0.558811843|0.719353318|0.800494075|0.219155654|0.724768043|0.200549245|0.375906408|0.100000001|0.437697649|0.424709469|0.100000001|0.542301774|0.670422077|0.41636005|0.625653565|0.295336425|0.049440194|0.001336327|0.325998396|0.024493046",
+     "predicted_top_observed_rank": 8,
+     "predicted_top_observed_percentile": 0.5333333333333333,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": 0.14900145878471371,
+     "regret_from_observed_best": 0.9603127601329577,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 10,
+     "n_historical_formulations": 235,
+     "n_historical_target_campaign_formulations": 151,
+     "n_future_formulations_all_assays": 16,
+     "n_future_scored_formulations": 16,
+     "selected_model": "RandomForest",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.4827976098256193,
+      "GradientBoosting": 0.44173268541097227,
+      "RandomForest": 0.440167088382279,
+      "ExtraTrees": 0.44192309530952495
+     },
+     "metrics": {
+      "n": 16,
+      "RMSE": 0.7605185749345195,
+      "MAE": 0.656573770066086,
+      "R2": 0.1300224503610683,
+      "rho": 0.5147058823529412
+     },
+     "predicted_top_form_id": "MOBO|0.305495054|0.124656744|0.7162112|0.59567982|0.817773461|0.479059905|0.590895653|0.425186932|0.387865782|0.100000001|0.795451164|0.413861066|0.428880602|0.487769902|0.353960901|0.100000001|0.100000001|0.325183094|0.72003293|0.415531605|0.180292502|0.031992819|0.002575512|0.0|0.541835964|0.038363252",
+     "predicted_top_observed_rank": 12,
+     "predicted_top_observed_percentile": 0.2666666666666667,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": false,
+     "predicted_top_gain_over_batch_mean": -0.25297496875670245,
+     "regret_from_observed_best": 1.8161012594893435,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 0,
+     "predicted_top_is_joint_novel": false
+    },
+    {
+     "batch": 11,
+     "n_historical_formulations": 251,
+     "n_historical_target_campaign_formulations": 167,
+     "n_future_formulations_all_assays": 16,
+     "n_future_scored_formulations": 16,
+     "selected_model": "ExtraTrees",
+     "selected_params": {
+      "n_estimators": 600,
+      "min_samples_leaf": 2,
+      "max_features": 0.7,
+      "n_jobs": 1
+     },
+     "inner_selection_loss_by_family": {
+      "GradientBoostingPrespecified": 0.4453584570712801,
+      "GradientBoosting": 0.42424316231775777,
+      "RandomForest": 0.4061787847661363,
+      "ExtraTrees": 0.3990785588708509
+     },
+     "metrics": {
+      "n": 16,
+      "RMSE": 0.6776029948759443,
+      "MAE": 0.5427873647843785,
+      "R2": -0.1456141245572331,
+      "rho": 0.34705882352941175
+     },
+     "predicted_top_form_id": "MOBO|0.338437051|0.156761184|0.321099192|0.138952538|0.873760998|0.362484634|0.566030204|0.630686045|0.92192173|0.381124884|0.604861677|0.349992156|0.203023121|0.137318537|0.433175474|0.45970729|0.275778621|0.334169835|0.562673092|0.202973217|0.630150318|0.257206678|0.518143177|0.097746186|0.4500359|0.148153067",
+     "predicted_top_observed_rank": 8,
+     "predicted_top_observed_percentile": 0.5333333333333333,
+     "predicted_top_is_observed_top": false,
+     "predicted_top_is_at_or_above_median": true,
+     "predicted_top_gain_over_batch_mean": -0.1051100755357674,
+     "regret_from_observed_best": 1.3557451204752262,
+     "axis_extended_test_formulations": 0,
+     "joint_novel_test_formulations": 1,
+     "predicted_top_is_joint_novel": false
+    }
+   ]
+  }
+ },
+ "output_sha256": {
+  "validation_outputs/future_batch_predictions.csv": "f83755cfae2cd6ff40c1fdf8154c55c117b83ffbc827d189fdf2b01d545a221b"
+ }
+}
